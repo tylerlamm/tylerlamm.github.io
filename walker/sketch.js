@@ -1,12 +1,12 @@
 // Walker OOP Demo
 
 class Walker {
-  constructor(x, y) {
+  constructor(x, y, theColor) {
     this.x = x;
     this.y = y;
-    this.speed = 20;
-    this.diameter = 20;
-    this.color = "red";
+    this.speed = 5;
+    this.diameter = 5;
+    this.color = theColor;
   }
 
   display() {
@@ -34,19 +34,33 @@ class Walker {
   }
 }
 
-let deans;
+// let deans;
+// let tyler;
+let theWalkers = [];
+
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  deans = new Walker(width/2, height/2);
-  tyler = new Walker(300, 400);
-  tyler.color = "green";
+  // deans = new Walker(width/2, height/2);
+  // tyler = new Walker(300, 400);
+  // tyler.color = "green";
   noStroke();
 }
 
 function draw() {
-  deans.move();
-  tyler.move();
-  deans.display();
-  tyler.display();
+  // deans.move();
+  // tyler.move();
+  // deans.display();
+  // tyler.display();
+
+  for (let theWalker of theWalkers) {
+    theWalker.move();
+    theWalker.display();
+  }
+}
+
+function mousePressed() {
+  let theColor = color(random(255), random(255), random(255));
+  let someWalker = new Walker(mouseX, mouseY, theColor);
+  theWalkers.push(someWalker);
 }
