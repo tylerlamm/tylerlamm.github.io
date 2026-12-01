@@ -1,57 +1,13 @@
-// Ball OOP Demo
+// Project Title
+// Your Name
+// Date
+//
+// Extra for Experts:
+// - describe what you did to take this project "above and beyond"
 
-class Ball {
-  constructor(x, y) {
-    this.x = x;
-    this.y = y;
-    this.dx = random(-5, 5);
-    this.dy = random(-5, 5);
-    this.radius = random(15, 40);
-    this.r = random(255);
-    this.g = random(255);
-    this.b = random(255);
-  }
-
-  display() {
-    noStroke();
-    fill(this.r, this.g, this.b);
-    circle(this.x, this.y, this.radius*2);
-  }
-
-  move() {
-    this.x += this.dx;
-    this.y += this.dy;
-
-    //phase across if fall off the screen
-    if (this.x > width + this.radius) {
-      this.x = -this.radius;
-    }
-    if (this.x < -this.radius) {
-      this.x = width + this.radius;
-    }
-    if (this.y > height + this.radius) {
-      this.y = -this.radius;
-    }
-    if (this.y < -this.radius) {
-      this.y = height + this.radius;
-    }
-  }
-
-  bounceOff(otherBall) {
-    let radiusSum = this.radius + otherBall.radius;
-    let distanceApart = dist(this.x, this.y, otherBall.x, otherBall.y);
-    if (radiusSum >= distanceApart) {
-      let tempX = this.dx;
-      let tempY = this.dy;
-      this.dx = otherBall.dx;
-      this.dy = otherBall.dy;
-      otherBall.dx = tempX;
-      otherBall.dy = tempY;
-    }
-  }
-}
-
-let ballArray = [];
+let time = 0;
+let deltatime = 0.01;
+const TIME_OFFSET = 100000;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -59,18 +15,11 @@ async function setup() {
 
 function draw() {
   background(220);
-  for (let theBall of ballArray) {
-    theBall.move();
-    for (let otherBall of ballArray) {
-      if (theBall !== otherBall) {
-        theBall.bounceOff(otherBall);
-      }
-    }
-    theBall.display();
-  }
-}
 
-function mousePressed() {
-  let someBall = new Ball(mouseX, mouseY);
-  ballArray.push(someBall);
+  let x = noise(time) * width;
+  let y = noise(time + TIME_OFFSET) * height;
+  fill("black");
+  circle(x, y, 50);
+
+  time += deltatime;
 }
