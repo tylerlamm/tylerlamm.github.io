@@ -20,6 +20,7 @@
 - [setInterval](set-interval)
 - [Walker OOP](walker)
 - [Ball OOP](ball-oop)
+- [Connected Nodes](nodes)
 
 ## Projects
 - [Interactive Scene](scene)
